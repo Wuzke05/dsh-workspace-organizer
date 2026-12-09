@@ -1,0 +1,18 @@
+# 工作区整理（工作区组织插件）的挂载层。
+# 挂载后在 profile 的插件树里会多出 workspace-organizer 这一条；
+# 用户也可以在 DSH 设置里覆盖下面的 config。
+#
+# 规则：一个主题/项目 = 根目录下一个「大会话文件夹」（名字由模型自拟、中文），
+#       同一主题的对话共用它，根目录不再一次对话开一个文件夹。
+- insert:
+    - id: workspace-organizer
+      name: dsh-workspace-organizer
+      config:
+        # 工作区根目录：留空 = 跟随会话工作目录（推荐）。
+        # 需要固定路径时再取消注释并改成自己的目录，例如：
+        # workspaceRoot: 'D:\我的工作区'
+        autoTidy: true
+        archiveFirstRun: true
+        historyFolder: 历史归档
+        injectPrompt: true
+        warnNonChineseDirs: true

@@ -1,0 +1,9 @@
+node_modules/
+临时/
+*.tgz
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

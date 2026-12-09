@@ -1,0 +1,34 @@
+{
+  "name": "dsh-workspace-organizer",
+  "version": "1.4.0",
+  "description": "工作区整理：按项目类型分大类、按主题建中文文件夹，文件按功能细分，禁止根目录散落文件",
+  "type": "module",
+  "main": "./源码/入口.js",
+  "exports": {
+    ".": "./源码/入口.js"
+  },
+  "files": [
+    "源码",
+    "文档",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "node --check 源码/入口.js && node --check 源码/核心.js",
+    "test": "node test/smoke.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "workspace",
+    "organizer"
+  ],
+  "license": "MIT"
+}
