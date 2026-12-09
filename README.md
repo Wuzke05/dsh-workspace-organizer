@@ -28,11 +28,13 @@ DSH 默认让每个会话自己决定文件写到哪里。聊上几十轮之后�
 
 要求：已安装 DSH，并有一个可用的 profile（桌面版默认 `desktop`）。
 
-**从 npm 安装（发布后）：**
+**从 tgz 安装（目前的一键方式）：**
 
 ```powershell
-dsh plugin --profile desktop add dsh-workspace-organizer
+dsh plugin --profile desktop add 'file:.\发布\dsh-workspace-organizer-1.4.0.tgz'
 ```
+
+> 尚未发布到 npm：`dsh-workspace-organizer` 这个包名已被另一个插件占用，npm 版本要等以后换个空闲名字补发，补发后会更新本节。
 
 **从本地源码目录安装（开发时）：**
 
