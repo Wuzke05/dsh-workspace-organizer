@@ -39,7 +39,7 @@ dsh plugin --profile desktop add 'file:.\发布\dsh-workspace-organizer-1.4.0.tg
 **从本地源码目录安装（开发时）：**
 
 ```powershell
-dsh plugin --profile desktop add 'file:G:\deepseek工作区\插件\工作区整理'
+dsh plugin --profile desktop add 'file:<插件所在目录>'
 ```
 
 **从 tgz 安装：**
@@ -110,22 +110,16 @@ workspace_group({ name: "对话记录", conversation: true })
 
 ## 目录长什么样
 
-> 类别目录名由插件按内容自动生成，下图的 `软件设计\`、`工程开发\` 等只是示意。
+> 类别目录名由插件按内容自动生成，下面只是示意。
 
 ```text
 <工作区根目录>\
 ├─ 工作区总览.md            ← 根目录唯一允许的散落文件（可改）
-├─ 软件设计\
-│  ├─ IcsWatch\
+├─ <类别>\                  ← 第一层：类别目录（按内容自动创建）
+│  ├─ <项目>\               ← 一个项目一个大文件夹，所有会话共用
 │  │  ├─ 文档\  图片\  脚本\
 │  │  └─ ...
-│  └─ GameSpace\
-├─ 工程开发\
-│  └─ Pylon\  固件\  3D建模\  文档\
-├─ 课程大作业\
-│  └─ 有限元大作业\  文档\  数据\  图片\
-├─ 文档\
-│  └─ 结伴定位终端\
+│  └─ <另一个项目>\
 ├─ 对话记录\                ← 聊天留档，一个话题一个子目录
 └─ 历史归档\                ← 首次整理收走的散件
 ```
@@ -166,7 +160,7 @@ npm test        # 冒烟测试：临时目录里跑建目录 / 整理 / 改名 /
 
 ## English
 
-`dsh-workspace-organizer` keeps a DSH workspace tidy: projects live under category folders (`软件设计/`, `工程开发/`, …), one topic maps to exactly one big folder shared by every session in that topic, loose files in the workspace root are filed into per-type subfolders at the start of each turn, and folders can be renamed as the topic becomes clearer. Pure chat sessions create nothing. Five tools (`workspace_group`, `workspace_rename`, `workspace_folder`, `workspace_tidy`, `workspace_report`) plus a prompt section drive it.
+`dsh-workspace-organizer` keeps a DSH workspace tidy: projects live under category folders (created automatically from content), one topic maps to exactly one big folder shared by every session in that topic, loose files in the workspace root are filed into per-type subfolders at the start of each turn, and folders can be renamed as the topic becomes clearer. Pure chat sessions create nothing. Five tools (`workspace_group`, `workspace_rename`, `workspace_folder`, `workspace_tidy`, `workspace_report`) plus a prompt section drive it.
 
 ```powershell
 dsh plugin --profile desktop add dsh-workspace-organizer
